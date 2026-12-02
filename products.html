@@ -6,8 +6,8 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WVDL9N1HDT"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);if(arguments[0]==='event'&&window.posthog){window.posthog.capture(arguments[1],arguments[2]||{})}}gtag('js',new Date());gtag('config','G-WVDL9N1HDT');</script>
   <script src="/analytics/posthog.js"></script>
-  <title>AHOY Products · Download and Explore | Streamer, Streamer TUI, Player, ID</title>
-  <meta name="description" content="Download and explore Ahoy products: Ahoy Streamer, Ahoy Streamer TUI, Ahoy Player, Ahoy Player CLI, Ahoy ID, and AHOY Pi, our TV-box project in development." />
+  <title>AHOY Products · Download and Explore | Streamer, Xbox, AHOY ID</title>
+  <meta name="description" content="Watch with AHOY Streamer and AHOY on Xbox, sign in with AHOY ID, or explore the desktop player and terminal apps." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ahoy.ooo/products" />
   <meta property="og:type" content="website" />
@@ -217,9 +217,26 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .platform-card.id-card {
+    .platform-card.player-card,
+    .terminal-products {
       grid-column: 1 / -1;
     }
+
+    .terminal-products > h2 {
+      margin: 12px 0;
+      font-size: 1.45rem;
+    }
+
+    #streamer { background: #fff1e9; border-color: #b88074; }
+    #id { background: #e8f0ed; }
+
+    #streamer .btn-primary, #xbox .btn-primary {
+      background: #ffad67;
+      border-color: #a15f29;
+      color: #23150d;
+    }
+
+    #streamer .btn-primary:hover, #xbox .btn-primary:hover { background: #ffc18a; }
 
     .platform-card:hover {
       transform: translateY(-4px);
@@ -261,7 +278,8 @@
       background: rgba(17, 17, 17, .06);
     }
 
-    .platform-card h2 {
+    .platform-card h2,
+    .platform-card h3 {
       font-family: "Cubano", sans-serif;
       font-size: clamp(1.6rem, 3vw, 2.4rem);
       letter-spacing: 0.03em;
@@ -314,6 +332,94 @@
     .btn-secondary {
       color: var(--text);
       background: rgba(255, 255, 255, .62);
+    }
+
+    .xbox-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      background: linear-gradient(135deg, #360b24, #690d36);
+      border-color: #690d36;
+    }
+
+    .xbox-feature:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+
+    .xbox-feature .card-body {
+      min-height: 0;
+      padding: clamp(24px, 5vw, 56px);
+      justify-content: center;
+    }
+
+    .xbox-feature .platform-tag {
+      color: #ffe5ed;
+      border: 1px solid #de8ba6;
+    }
+
+    .xbox-feature h2 {
+      color: #fff4e1;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+    }
+
+    .xbox-feature p {
+      color: #ffe5ed;
+      max-width: 42ch;
+    }
+
+    .xbox-feature .card-actions {
+      margin-top: 6px;
+    }
+
+    .xbox-feature .btn-primary {
+      color: #360b24;
+      background: #ffdb86;
+      border-color: transparent;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .xbox-feature .btn-primary:hover {
+      background: #ffebba;
+    }
+
+    .xbox-feature .btn-primary:focus-visible {
+      outline: 2px solid #fff4e1;
+      outline-offset: 4px;
+    }
+
+    .xbox-art {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: 320px;
+      background:
+        linear-gradient(90deg, transparent 49.8%, #ffddd14d 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.8%, #ffddd14d 50%, transparent 50.2%),
+        radial-gradient(ellipse at 68% 20%, #ff8a52, transparent 42%),
+        linear-gradient(145deg, #ff315d, #b5004b 60%, #660938);
+    }
+
+    .xbox-art::before {
+      content: "";
+      position: absolute;
+      width: 78%;
+      aspect-ratio: 1;
+      border: 1px solid #ffd181;
+      border-radius: 50%;
+      box-shadow: 0 0 28px #ffac6866, inset 0 0 28px #ffac6866;
+    }
+
+    .xbox-art img {
+      position: relative;
+      width: clamp(104px, 46%, 220px);
+      height: auto;
+      filter: drop-shadow(0 16px 24px #3c042b80);
     }
 
     .terminal-help {
@@ -514,6 +620,10 @@
     @media (max-width: 760px) {
       .hero { margin-top: 72px; }
       .platforms { grid-template-columns: 1fr; }
+      .xbox-feature { grid-template-columns: minmax(0, 1fr); }
+      .xbox-art { min-height: 0; aspect-ratio: 2 / 1; }
+      .xbox-art::before { width: 44%; }
+      .xbox-art img { width: clamp(80px, 26%, 150px); }
       .nav-links { display: none; }
       .menu-toggle { display: block; }
       .btn { width: 100%; justify-content: center; }
@@ -549,6 +659,21 @@
 
   <div class="platforms">
 
+    <section class="platform-card xbox-feature" id="xbox" aria-labelledby="xbox-title">
+      <div class="card-body">
+        <span class="platform-tag">Xbox</span>
+        <h2 id="xbox-title">AHOY on Xbox</h2>
+        <p>Watch AHOY on your TV.</p>
+        <p>An upcoming Xbox update adds <strong>Power Hour</strong>, a shuffle of 60 clips, along with bumper navigation and recommendations from your AHOY ID friends.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n6qb77pd6rt">View in Microsoft Store <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="xbox-art" aria-hidden="true">
+        <img src="/images/Ahoy%20Indie%20Media%20-%20App%20Icon%20-%20May%2026.png" alt="" width="1181" height="1181" />
+      </div>
+    </section>
+
     <!-- Card 1: Ahoy Streamer -->
     <div class="platform-card" id="streamer">
       <div class="card-body">
@@ -569,41 +694,99 @@
           Stream independent music, podcasts, and film from New Haven creators. Use My Saves to recommend a track or show to an AHOY ID friend.
         </p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="/product-guides/streamer.html">
+          <a class="btn btn-primary" href="https://app.ahoy.ooo">Open Streamer</a>
+          <a class="btn btn-secondary" href="/product-guides/streamer.html">
             What is Ahoy Streamer?
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Card: AHOY Streamer TUI -->
-    <div class="platform-card" id="streamer-tui">
+    <!-- Card 5: Ahoy ID -->
+    <div class="platform-card" id="id">
       <div class="card-body">
-        <span class="platform-tag tag-beta">Preview release</span>
-        <h2>AHOY Streamer TUI</h2>
+        <span class="platform-tag tag-android">Identity</span>
+        <h2>Ahoy ID</h2>
         <details class="ingredients-dropdown">
           <summary>Specs</summary>
           <div class="nutrition-card">
-            <div class="nutrition-heading"><span>Product Facts</span><span>Terminal</span></div>
-            <div class="nutrition-row"><span>Platform</span><strong>macOS, Windows, Linux</strong></div>
-            <div class="nutrition-row"><span>Experience</span><strong>Music, video &amp; more</strong></div>
-            <div class="nutrition-row"><span>Interface</span><strong>Keyboard TUI + JSON</strong></div>
-            <div class="nutrition-footer">* Preview 0.1.0; follow the setup guide for your computer.</div>
+            <div class="nutrition-heading"><span>Product Facts</span><span>Identity</span></div>
+            <div class="nutrition-row"><span>Layer</span><strong>Single Sign-On (SSO)</strong></div>
+            <div class="nutrition-row"><span>Auth Method</span><strong>Passkeys &amp; Sessions</strong></div>
+            <div class="nutrition-row"><span>Scope</span><strong>Every AHOY Product</strong></div>
+            <div class="nutrition-row"><span>Privacy Boundary</span><strong>Private Data Isolated</strong></div>
+            <div class="nutrition-footer">* Identity travels. Private product data does not.</div>
           </div>
         </details>
         <p>
-          Browse AHOY music, videos, podcasts, artists, events, Studio, Radio, and AHOY TV from a keyboard-driven terminal. The macOS preview has a one-command Homebrew install; standalone downloads are available for macOS, Windows, and Linux.
+          Use one account to sign in across supported AHOY products. Add friends by AHOY handle and send them music and shows. Your saved list and viewing history stay private.
         </p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="/product-guides/streamer-tui.html#homebrew-install">
-            Install with Homebrew
+          <a class="btn btn-primary" href="https://id.ahoy.ooo/signin">Sign in with AHOY ID</a>
+          <a class="btn btn-primary" href="/product-guides/id.html">
+            What is AHOY ID?
           </a>
-          <a class="btn btn-secondary" href="/product-guides/streamer-tui.html">
-            Downloads &amp; setup
-          </a>
+          <a class="btn btn-primary" href="https://id.ahoy.ooo/friends">Open Friends</a>
         </div>
       </div>
     </div>
+
+    <section class="terminal-products" aria-labelledby="terminal-products-title">
+      <h2 id="terminal-products-title">Terminal apps</h2>
+      <div class="platforms">
+        <!-- Card: AHOY Streamer TUI -->
+        <div class="platform-card" id="streamer-tui">
+          <div class="card-body">
+            <span class="platform-tag tag-beta">Preview release</span>
+            <h3>AHOY Streamer TUI</h3>
+            <details class="ingredients-dropdown">
+              <summary>Specs</summary>
+              <div class="nutrition-card">
+                <div class="nutrition-heading"><span>Product Facts</span><span>Terminal</span></div>
+                <div class="nutrition-row"><span>Platform</span><strong>macOS, Windows, Linux</strong></div>
+                <div class="nutrition-row"><span>Experience</span><strong>Music, video &amp; more</strong></div>
+                <div class="nutrition-row"><span>Interface</span><strong>Keyboard TUI + JSON</strong></div>
+                <div class="nutrition-footer">* Preview 0.1.0; follow the setup guide for your computer.</div>
+              </div>
+            </details>
+            <p>
+              Browse AHOY music, videos, podcasts, artists, events, Studio, Radio, and AHOY TV from a keyboard-driven terminal. The macOS preview has a one-command Homebrew install; standalone downloads are available for macOS, Windows, and Linux.
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="/product-guides/streamer-tui.html#homebrew-install">
+                Install with Homebrew
+              </a>
+              <a class="btn btn-secondary" href="/product-guides/streamer-tui.html">
+                Downloads &amp; setup
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Ahoy Player CLI -->
+        <div class="platform-card cli-card" id="player-cli">
+          <div class="card-body">
+            <span class="platform-tag tag-beta">AHOY Player CLI</span>
+            <h3>AHOY Player CLI</h3>
+            <details class="ingredients-dropdown">
+              <summary>Specs</summary>
+              <div class="nutrition-card">
+                <div class="nutrition-heading"><span>Product Facts</span><span>CLI</span></div>
+                <div class="nutrition-row"><span>Platform</span><strong>macOS, Linux + Windows TUI</strong></div>
+                <div class="nutrition-row"><span>Catalog</span><strong>Local Music</strong></div>
+                <div class="nutrition-row"><span>Latest release</span><strong id="cli-current-version">v0.2.3</strong></div>
+                <div class="nutrition-row"><span>Interface</span><strong>Terminal TUI</strong></div>
+                <div class="nutrition-footer">* Direct terminal installation &amp; audio toolkit.</div>
+              </div>
+            </details>
+            <p>Keep your MP3s local. Install the global <code>ahoy</code> command with Node.js 20+, then use <code>ahoy scan ~/Music</code> and <code>ahoy player</code> from any folder. macOS and Linux support audio playback; Windows currently supports library commands and the TUI.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="/product-guides/player-cli.html">About Ahoy Player CLI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Card 3: Ahoy Player -->
     <div class="platform-card player-card" id="player">
@@ -626,81 +809,6 @@
           <a class="btn btn-primary" href="/product-guides/player.html">
             About Ahoy Player
           </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 4: Ahoy Player CLI -->
-    <div class="platform-card cli-card" id="player-cli">
-      <div class="card-body">
-        <span class="platform-tag tag-beta">AHOY Player CLI</span>
-        <h2>AHOY Player CLI</h2>
-        <details class="ingredients-dropdown">
-          <summary>Specs</summary>
-          <div class="nutrition-card">
-            <div class="nutrition-heading"><span>Product Facts</span><span>CLI</span></div>
-            <div class="nutrition-row"><span>Platform</span><strong>macOS, Linux + Windows TUI</strong></div>
-            <div class="nutrition-row"><span>Catalog</span><strong>Local Music</strong></div>
-            <div class="nutrition-row"><span>Latest release</span><strong id="cli-current-version">v0.2.3</strong></div>
-            <div class="nutrition-row"><span>Interface</span><strong>Terminal TUI</strong></div>
-            <div class="nutrition-footer">* Direct terminal installation &amp; audio toolkit.</div>
-          </div>
-        </details>
-        <p>Keep your MP3s local. Install the global <code>ahoy</code> command with Node.js 20+, then use <code>ahoy scan ~/Music</code> and <code>ahoy player</code> from any folder. macOS and Linux support audio playback; Windows currently supports library commands and the TUI.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="/product-guides/player-cli.html">About Ahoy Player CLI</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- AHOY Pi: development preview -->
-    <div class="platform-card" id="ahoy-pi">
-      <div class="card-body">
-        <span class="platform-tag tag-beta">In development</span>
-        <h2>AHOY Pi</h2>
-        <p>A little AHOY box for your TV. We’re building a Raspberry Pi experience that opens directly into AHOY Streamer over HDMI.</p>
-        <p>Pi 4 is our first target. The flashable image and hardware testing are still ahead; no image or boxes are available yet.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="/product-guides/pi.html">Meet AHOY Pi</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 5: Ahoy ID -->
-    <div class="platform-card id-card" id="id">
-      <div class="card-body">
-        <span class="platform-tag tag-android">Identity</span>
-        <h2>Ahoy ID</h2>
-        <details class="ingredients-dropdown">
-          <summary>Specs</summary>
-          <div class="nutrition-card">
-            <div class="nutrition-heading"><span>Product Facts</span><span>Identity</span></div>
-            <div class="nutrition-row"><span>Layer</span><strong>Single Sign-On (SSO)</strong></div>
-            <div class="nutrition-row"><span>Auth Method</span><strong>Passkeys &amp; Sessions</strong></div>
-            <div class="nutrition-row"><span>Scope</span><strong>Every AHOY Product</strong></div>
-            <div class="nutrition-row"><span>Privacy Boundary</span><strong>Private Data Isolated</strong></div>
-            <div class="nutrition-footer">* Identity travels. Private product data does not.</div>
-          </div>
-        </details>
-        <p>
-          Use one account to sign in across supported AHOY products. Add friends by AHOY handle and send them music and shows. Your saved list and viewing history stay private.
-        </p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="/product-guides/id.html">
-            What is AHOY ID?
-          </a>
-          <a class="btn btn-primary" href="https://id.ahoy.ooo/friends">Open Friends</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="platform-card" id="xbox">
-      <div class="card-body">
-        <span class="platform-tag tag-android">Xbox</span>
-        <h2>AHOY on Xbox</h2>
-        <p>Watch AHOY on your TV. An upcoming Xbox update adds Power Hour, a shuffle of 60 clips, along with bumper navigation and recommendations from your AHOY ID friends.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n6qb77pd6rt">View in Microsoft Store</a>
         </div>
       </div>
     </div>

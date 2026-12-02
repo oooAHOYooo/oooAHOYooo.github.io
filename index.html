@@ -10,7 +10,7 @@
     <script src="/analytics/posthog.js"></script>
     <title>AHOY | Welcome Home</title>
     <meta name="description"
-      content="AHOY is home to Ahoy Streamer, Ahoy Player, and the Ahoy Player CLI — tools for discovering, collecting, and enjoying independent media." />
+      content="Discover New Haven independent media with AHOY Streamer and AHOY on Xbox. Sign in with AHOY ID and explore AHOY terminal apps." />
     <meta name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#010710" />
@@ -23,7 +23,7 @@
     <meta property="og:url" content="https://ahoy.ooo/" />
     <meta property="og:title" content="AHOY | Welcome Home" />
     <meta property="og:description"
-      content="The public home for Ahoy Streamer, Ahoy Player, and the Ahoy Player CLI." />
+      content="Discover independent media with AHOY Streamer and AHOY on Xbox." />
     <meta property="og:image"
       content="https://ahoy.ooo/images/github-app-preview.jpg" />
     <meta property="og:image:width" content="1446" />
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AHOY | Welcome Home" />
     <meta name="twitter:description"
-      content="The public home for Ahoy Streamer, Ahoy Player, and the Ahoy Player CLI." />
+      content="Discover independent media with AHOY Streamer and AHOY on Xbox." />
     <meta name="twitter:image"
       content="https://ahoy.ooo/images/github-app-preview.jpg" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
@@ -1629,16 +1629,38 @@
       .ecosystem-top-action { border-radius:999px; padding:10px 15px; color:#06131d !important; background:#fff; font-weight:600; letter-spacing:.08em; }
       .ecosystem-top-action.secondary { color:#fff !important; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); }
       .ecosystem-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr); gap:clamp(40px,8vw,120px); align-items:end; padding:clamp(100px,16vh,180px) 0 90px; }
-      .event-promo { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; min-height:clamp(230px,26vw,340px); margin-top:clamp(24px,4vw,42px); padding:clamp(28px,5vw,56px); border:1px solid rgba(255,120,180,.42); border-radius:28px; background:linear-gradient(90deg,rgba(12,5,17,.88),rgba(12,5,17,.62) 54%,rgba(12,5,17,.2)),url('https://partiful.imgix.net/external/user/CwCebGXbOBSYcICoVLo5921X2ZC3/DFppdFxdfedY-qejbS1aW?fit=clip&w=630&auto=format') center/cover no-repeat; box-shadow:0 28px 90px rgba(0,0,0,.38); color:inherit; text-decoration:none; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
-      .event-promo:hover { transform:translateY(-3px); border-color:rgba(255,120,180,.78); box-shadow:0 34px 100px rgba(0,0,0,.48); }
-      .event-promo:focus-visible { outline:2px solid #ff91bd; outline-offset:4px; }
-      .event-promo-copy,.event-promo-action { position:relative; z-index:1; }
-      .event-promo-kicker { margin-bottom:12px; color:#ff91bd; font-size:.76rem; letter-spacing:.18em; text-transform:uppercase; }
-      .event-promo h2 { max-width:10ch; margin:0; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(3.2rem,7vw,6.8rem); line-height:.84; letter-spacing:-.012em; text-transform:uppercase; }
-      .event-promo p { max-width:38ch; margin:16px 0 0; color:rgba(255,255,255,.82); font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.5; }
-      .event-promo:hover .launch-app-button { transform:translateY(-2px); box-shadow:0 16px 36px rgba(0,0,0,.3); background:#fdfdfd; }
-      .event-promo + .seasonal-hero { margin-top:clamp(28px,4vw,44px); }
-      @media (max-width:760px) { .event-promo { display:block; min-height:0; } .event-promo-action { margin-top:26px; } }
+      .event-promo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 230px);
+        align-items: center;
+        gap: clamp(24px, 5vw, 60px);
+        margin-top: clamp(24px, 4vw, 42px);
+        padding: clamp(24px, 5vw, 56px);
+        border: 1px solid #ba6844;
+        border-radius: 28px;
+        background:
+          radial-gradient(ellipse at 92% 15%, #006d62, transparent 38%),
+          radial-gradient(ellipse at 36% 115%, #a83d12, transparent 55%),
+          radial-gradient(ellipse at 75% 75%, #7f153e, transparent 58%),
+          #18151c;
+        box-shadow: 0 28px 90px #0006;
+        color: #fffaf0;
+        text-decoration: none;
+        transition: border-color .2s ease;
+      }
+      .event-promo:hover { border-color: #ffd96c; }
+      .event-promo:focus-visible { outline: 2px solid #ffd96c; outline-offset: 4px; }
+      .event-promo-kicker { margin-bottom: 12px; color: #ffdf82; font-weight: 700; }
+      .event-promo h2 { max-width: 12ch; margin: 0; font: 700 clamp(2.6rem, 6.2vw, 6rem)/.92 Georgia, serif; }
+      .event-promo p { margin: 16px 0 22px; color: #fff1e0; line-height: 1.5; }
+      .event-promo .launch-app-button { background: #ffdb75; color: #291c18; }
+      .event-promo:hover .launch-app-button { background: #ffe8a5; }
+      .event-promo-poster { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 35px #0007; }
+      .event-promo + .seasonal-hero { margin-top: clamp(28px, 4vw, 44px); }
+      @media (max-width: 640px) {
+        .event-promo { grid-template-columns: 1fr; }
+        .event-promo-poster { max-width: 230px; }
+      }
       .seasonal-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.72fr); gap:clamp(28px,5vw,64px); align-items:center; position:relative; overflow:hidden; min-height:clamp(280px,32vw,420px); margin-top:clamp(70px,12vh,130px); padding:clamp(30px,5vw,64px); border:1px solid rgba(91,190,199,.3); border-radius:28px; background:linear-gradient(110deg,rgba(3,12,22,.96),rgba(3,12,22,.88) 60%,rgba(3,12,22,.72)),url('https://app.ahoy.ooo/static/event-imgs/poets13/poets-and-friends-13-poster.png') center/cover no-repeat; box-shadow:0 28px 90px rgba(0,0,0,.32); }
       .seasonal-hero-copy { position:relative; z-index:1; }
       .seasonal-hero-art { position:relative; z-index:1; display:block; overflow:hidden; border:1px solid rgba(255,255,255,.24); border-radius:18px; box-shadow:0 20px 55px rgba(0,0,0,.42); }
@@ -1657,6 +1679,68 @@
       .launch-app-kicker { margin-bottom:16px; color:#78d0d2; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; }
       .launch-app h2 { max-width:8ch; margin:0; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(4rem,9vw,9rem); line-height:.78; letter-spacing:-.012em; text-transform:uppercase; }
       .launch-app p { max-width:34ch; margin:22px 0 0; color:rgba(255,255,255,.7); font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.5; }
+      .launch-app--xbox {
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: center;
+        min-height: clamp(270px, 34vw, 400px);
+        margin-top: 18px;
+        border-color: #ff4b87;
+        background: linear-gradient(125deg, #4c0929 8%, #970437 55%, #ee0050);
+      }
+      .launch-app--xbox:hover { border-color: #ff8eb5; }
+      .launch-app--xbox .launch-app-kicker { color: #8cdeff; }
+      .launch-app--xbox h2 { max-width: 12ch; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .87; }
+      .launch-app--xbox p { color: #fff1f6; }
+      .launch-app--xbox .launch-app-button {
+        margin-top: 22px;
+        border-color: #8cdeff;
+        border-radius: 8px;
+        background: #64d0f5;
+        color: #102333;
+      }
+      .launch-app--xbox:hover .launch-app-button { background: #a2e6ff; }
+      .xbox-montage {
+        position: relative;
+        isolation: isolate;
+        min-height: 250px;
+        align-self: stretch;
+        overflow: hidden;
+        border: 1px solid #ff8eb56b;
+        border-radius: 18px;
+        background: radial-gradient(ellipse at 68% 38%, #ffb7cb, #ff5183 52%, #a8134b);
+      }
+      .xbox-montage::before {
+        content: "";
+        position: absolute;
+        inset: 8% 10% 12% 24%;
+        border: 2px solid #ffcb94;
+        border-radius: 50%;
+        box-shadow: 0 0 22px #ffb27999, inset 0 0 16px #ffb27980;
+      }
+      .xbox-montage-console {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: 76% center;
+        mix-blend-mode: multiply;
+      }
+      .xbox-montage-logo {
+        position: absolute;
+        bottom: 12%;
+        left: 8%;
+        width: clamp(56px, 8vw, 96px);
+        height: auto;
+        border-radius: 22%;
+        box-shadow: 0 8px 22px #46042185;
+      }
+      @media (max-width: 760px) {
+        .launch-app.launch-app--xbox { display: grid; grid-template-columns: 1fr; gap: 22px; }
+        .xbox-montage { min-height: 185px; }
+      }
       .launch-app-button { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 24px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:#fff; color:#080910; text-decoration:none; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,.2); transition:transform .2s ease,box-shadow .2s ease; }
       .launch-app-button:hover { transform:translateY(-2px); box-shadow:0 16px 36px rgba(0,0,0,.3); }
       .ecosystem-kicker { color:#ff4f9a; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; }
@@ -1724,33 +1808,110 @@
       .about-ahoy h2 { margin:0; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(3rem,6vw,5.5rem); line-height:.86; letter-spacing:-.015em; text-transform:uppercase; }
       .about-ahoy p { max-width:680px; margin:0; color:rgba(255,255,255,.62); line-height:1.65; }
       .about-ahoy a { color:#ff78b4; }
-      .ahoy-map { position:relative; margin-top:24px; padding:clamp(22px,4vw,46px); overflow:hidden; border:1px solid rgba(120,208,210,.2); border-radius:28px; background:linear-gradient(145deg,rgba(9,28,43,.72),rgba(8,12,26,.58)); box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 60px rgba(0,0,0,.18); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
-      .ahoy-map::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 12% 8%,rgba(120,208,210,.1),transparent 36%),radial-gradient(ellipse at 90% 12%,rgba(255,120,180,.08),transparent 34%); }
-      .ahoy-map-heading { position:relative; z-index:1; margin-bottom:26px; }
-      .ahoy-map-heading h3 { margin:8px 0 10px; color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:clamp(2.4rem,5vw,4.4rem); line-height:.9; text-transform:uppercase; }
-      .ahoy-map-heading p { max-width:54ch; margin:0; color:rgba(255,255,255,.66); font-size:clamp(.95rem,1.4vw,1.08rem); line-height:1.6; }
-      .ahoy-map-kicker { color:#78d0d2; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
-      .ahoy-product-link { display:inline-flex; align-items:center; gap:8px; margin-top:23px; color:#8ee8e4; font-size:.9rem; font-weight:700; text-decoration:none; transition:gap .2s ease,color .2s ease; }
-      .ahoy-product-link:hover { gap:13px; color:#fff; }
-      .ahoy-product-link:focus-visible,.ahoy-product-card:focus-visible { outline:2px solid #8ee8e4; outline-offset:4px; }
-      .ahoy-product-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-      .ahoy-product-card { --product-accent:#ff91bd; display:flex; flex-direction:column; min-height:206px; padding:20px; border:1px solid rgba(255,255,255,.12); border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028)); color:inherit; text-decoration:none; box-shadow:0 12px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.05); transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease; }
-      .ahoy-product-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--product-accent) 52%,transparent); background:linear-gradient(145deg,color-mix(in srgb,var(--product-accent) 11%,rgba(255,255,255,.06)),rgba(255,255,255,.025)); box-shadow:0 18px 36px rgba(0,0,0,.22); }
-      .ahoy-product-card--pink { --product-accent:#ff91bd; }
-      .ahoy-product-card--violet { --product-accent:#c2a6ff; }
-      .ahoy-product-card--blue { --product-accent:#8fc9ff; }
-      .ahoy-product-card--green { --product-accent:#a8df86; }
-      .ahoy-product-card--gold { --product-accent:#ffd17e; }
-      .ahoy-product-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
-      .ahoy-product-icon { display:grid; place-items:center; width:40px; height:40px; border:1px solid color-mix(in srgb,var(--product-accent) 34%,transparent); border-radius:13px; background:color-mix(in srgb,var(--product-accent) 12%,transparent); color:var(--product-accent); font-family:'IBM Plex Mono',monospace; font-size:.82rem; font-weight:700; letter-spacing:-.04em; }
-      .ahoy-product-icon img { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; }
-      .ahoy-product-status { color:rgba(255,255,255,.48); font-size:.62rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
-      .ahoy-product-card h4 { margin:0; color:#fff; font-size:1.08rem; font-weight:700; letter-spacing:-.02em; }
-      .ahoy-product-card p { margin:8px 0 18px; color:rgba(255,255,255,.62); font-size:.82rem; line-height:1.55; }
-      .ahoy-product-card .ahoy-product-link { margin-top:auto; font-size:.8rem; }
-      @media (max-width:900px) { .ahoy-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-      @media (max-width:640px) { .ahoy-map { padding:22px 18px; } .ahoy-product-grid { grid-template-columns:1fr; gap:11px; } .ahoy-product-card { min-height:0; padding:18px; } }
-      @media (prefers-reduced-motion:reduce) { .ahoy-product-card,.ahoy-product-link { transition:none; } .ahoy-product-card:hover { transform:none; } }
+      .ahoy-map {
+        --line: #456064;
+        --muted: #c1d1d0;
+        margin-top: clamp(26px, 5vw, 64px);
+        padding: clamp(16px, 3.5vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: radial-gradient(ellipse at top left, #493235, transparent 53%), #102527;
+      }
+      .ahoy-map h2, .ahoy-map h3, .ahoy-map p { margin: 0; }
+      .ahoy-map-heading { margin-bottom: clamp(18px, 3vw, 32px); }
+      .ahoy-map-heading h2 {
+        color: #fff5ec;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2.8rem, 7vw, 6rem);
+        line-height: .98;
+        text-transform: uppercase;
+      }
+      .ahoy-product-grid, .ahoy-terminal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .ahoy-feature, .ahoy-account-row, .ahoy-terminal-link {
+        color: #fff5ec;
+        text-decoration: none;
+        border: 1px solid var(--line);
+      }
+      .ahoy-feature {
+        --accent: #ffb19c;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 245px;
+        padding: clamp(18px, 3vw, 34px);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #453034, #19282c 80%);
+        box-shadow: inset 0 1px 0 #ffffff12;
+      }
+      .ahoy-feature--xbox {
+        --accent: #bce5ab;
+        background: linear-gradient(145deg, #253f36, #19282c 80%);
+      }
+      .ahoy-feature:hover, .ahoy-account-row:hover, .ahoy-terminal-link:hover { border-color: #ffb19c; }
+      .ahoy-map a:focus-visible { outline: 2px solid #ffb19c; outline-offset: 3px; }
+      .ahoy-platform {
+        color: var(--accent);
+        font: 700 .75rem/1.3 'IBM Plex Mono', monospace;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .ahoy-feature h3 {
+        margin-top: 10px;
+        font-size: clamp(1.8rem, 4vw, 3.3rem);
+        font-family: 'Barlow Condensed', sans-serif;
+        line-height: 1;
+      }
+      .ahoy-feature p { margin: 10px 0 24px; }
+      .ahoy-map p, .ahoy-terminal-link small { color: var(--muted); line-height: 1.5; }
+      .ahoy-feature-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        margin-top: auto;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: #ffad67;
+        color: #23150d;
+        font-weight: 700;
+      }
+      .ahoy-feature:hover .ahoy-feature-action { background: #ffc18a; }
+      .ahoy-account-row, .ahoy-terminal-link {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #192e32;
+      }
+      .ahoy-account-row { margin-top: 12px; }
+      .ahoy-account-row h3, .ahoy-terminal h3 { color: #fff5ec; font-size: 1.12rem; }
+      .ahoy-row-icon {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #102124;
+        color: #ffb19c;
+        font: 700 .8rem/1 'IBM Plex Mono', monospace;
+      }
+      .ahoy-row-action { color: #ffb19c; font-weight: 700; }
+      .ahoy-terminal { margin-top: 22px; }
+      .ahoy-terminal h3 { margin-bottom: 8px; }
+      .ahoy-terminal-link small { display: block; }
+      @media (max-width: 640px) {
+        .ahoy-product-grid, .ahoy-terminal-grid { grid-template-columns: 1fr; }
+        .ahoy-feature { min-height: 0; }
+        .ahoy-account-row { grid-template-columns: auto minmax(0, 1fr); }
+        .ahoy-account-row .ahoy-row-action { grid-column: 2; }
+      }
       .ecosystem-newsletter { margin-top:clamp(60px,8vw,100px); padding:clamp(32px,5vw,56px); border:1px solid rgba(255,120,180,.28); border-radius:28px; background:linear-gradient(135deg, rgba(8,26,44,.95) 0%, rgba(20,14,34,.92) 50%, rgba(10,40,50,.9) 100%); box-shadow:0 28px 90px rgba(0,0,0,.35), 0 0 40px rgba(255,120,180,.08); text-align:center; }
       .ecosystem-newsletter .eyebrow { color:#ff78b4; font-size:.76rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin-bottom:12px; }
       .ecosystem-newsletter h2 { margin:0 0 14px; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(2.8rem,6vw,5.2rem); line-height:.88; letter-spacing:-.015em; text-transform:uppercase; }
@@ -1786,47 +1947,70 @@
         </nav>
         <main>
           <a class="launch-app" href="https://app.ahoy.ooo" aria-labelledby="launch-app-title"><div class="launch-app-copy"><div class="launch-app-kicker">Ahoy Streamer · web app</div><h2 id="launch-app-title">Launch Streamer.</h2><p>Find independent music, podcasts, events, and film from New Haven creators.</p></div><div class="launch-app-action"><span class="launch-app-button">Launch web app</span></div></a>
-          <a class="event-promo" href="https://partiful.com/e/dRxJ53mjASqtlEc04jDo" target="_blank" rel="noopener noreferrer" aria-labelledby="event-promo-title"><div class="event-promo-copy"><div class="event-promo-kicker">November 19, 2026 · 6:30 PM · Koffee?</div><h2 id="event-promo-title">Poets and Friends #15</h2><p>Join us in New Haven for an evening of poetry, community, and good company.</p></div><div class="event-promo-action"><span class="launch-app-button">RSVP on Partiful</span></div></a>
+          <a class="launch-app launch-app--xbox" href="https://apps.microsoft.com/detail/9n6qb77pd6rt" aria-labelledby="launch-xbox-title">
+            <div class="launch-app-copy">
+              <div class="launch-app-kicker">Xbox app</div>
+              <h2 id="launch-xbox-title">AHOY on Xbox.</h2>
+              <p>Watch AHOY on the big screen from your Xbox.</p>
+              <span class="launch-app-button">View in Xbox Store</span>
+            </div>
+            <div class="xbox-montage" aria-hidden="true">
+              <img class="xbox-montage-console" src="images/xbox-console.webp" alt="" width="700" height="700" decoding="async">
+              <img class="xbox-montage-logo" src="images/ahoy-xbox-logo.webp" alt="" width="160" height="160" decoding="async">
+            </div>
+          </a>
+          <a class="event-promo" href="https://partiful.com/e/GAMN1zbdcYZBRS0SLjDc" target="_blank" rel="noopener noreferrer" aria-labelledby="event-promo-title event-promo-rsvp" aria-describedby="event-promo-date event-promo-details">
+            <div>
+              <div class="event-promo-kicker" id="event-promo-date"><time datetime="2026-12-17T18:30:00-05:00">Thursday, Dec. 17 at 6:30 p.m.</time></div>
+              <h2 id="event-promo-title">Poets &amp; Friends #16</h2>
+              <p id="event-promo-details">Local poets live at Koffee? on Audubon in New Haven. Free entry.</p>
+              <span class="launch-app-button" id="event-promo-rsvp">RSVP on Partiful</span>
+            </div>
+            <img class="event-promo-poster" src="images/poets-and-friends-16.webp" alt="" width="420" height="594" loading="lazy" decoding="async">
+          </a>
           <section class="seasonal-hero" aria-labelledby="seasonal-title"><div class="seasonal-hero-copy"><div class="seasonal-kicker">Now streaming · 15 live performance clips</div><h2 id="seasonal-title">Poets &amp; Friends #13.</h2><p>All acts from the September 24 show at Koffee? on Audubon are now streaming.</p><div class="launch-app-action"><a class="launch-app-button" href="https://app.ahoy.ooo/whats-new/2026/sep/videos/poets-friends-13-all-acts-now-streaming-2026-09-25">Watch all 15 acts</a></div></div><a class="seasonal-hero-art" href="https://app.ahoy.ooo/whats-new/2026/sep/videos/poets-friends-13-all-acts-now-streaming-2026-09-25" aria-label="Watch Poets and Friends 13, featuring Paul Wildy"><img src="https://app.ahoy.ooo/static/thumbnails/poets-and-friends-13-part-1-paul-wildy_7aeecfa84620.jpg" alt="Poets and Friends 13 performance with Paul Wildy" loading="lazy" width="1200" height="630"></a></section>
-        <section class="ahoy-map" id="downloads" aria-labelledby="ahoy-map-title">
-          <div class="ahoy-map-heading">
-            <div class="ahoy-map-kicker">A good place to start</div>
-            <h3 id="ahoy-map-title">Find your way into AHOY.</h3>
-            <p>Come discover something new, bring your own music along, or find the tools that fit how you like to listen.</p>
-          </div>
-          <div class="ahoy-product-grid" aria-label="More AHOY products">
-            <a class="ahoy-product-card ahoy-product-card--pink" href="https://app.ahoy.ooo" target="_blank" rel="noopener noreferrer">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon" aria-hidden="true">▶</span><span class="ahoy-product-status">Web app</span></div>
-              <h4>Ahoy Streamer</h4><p>Discover New Haven music, podcasts, events, and films—all in one place.</p>
-              <span class="ahoy-product-link">Explore Ahoy Streamer <span aria-hidden="true">↗</span></span>
+          <section class="ahoy-map" id="downloads" aria-labelledby="ahoy-map-title">
+            <header class="ahoy-map-heading">
+              <h2 id="ahoy-map-title">Explore AHOY</h2>
+            </header>
+            <div class="ahoy-product-grid">
+              <a class="ahoy-feature" href="https://app.ahoy.ooo">
+                <span class="ahoy-platform">In your browser</span>
+                <h3>AHOY Streamer</h3>
+                <p>Discover music, podcasts, films, and events from New Haven creators.</p>
+                <span class="ahoy-feature-action">Open Streamer <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="ahoy-feature ahoy-feature--xbox" href="https://apps.microsoft.com/detail/9n6qb77pd6rt">
+                <span class="ahoy-platform">On your TV</span>
+                <h3>AHOY on Xbox</h3>
+                <p>Bring AHOY to the big screen with the Xbox app.</p>
+                <span class="ahoy-feature-action">View in Xbox Store <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+            <a class="ahoy-account-row" href="https://id.ahoy.ooo/signin">
+              <span class="ahoy-row-icon" aria-hidden="true">ID</span>
+              <div>
+                <h3>AHOY ID</h3>
+                <p>Use one account across supported AHOY apps and share music and shows with friends.</p>
+              </div>
+              <span class="ahoy-row-action">Sign in <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="ahoy-product-card ahoy-product-card--violet" href="/product-guides/streamer-tui.html">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon" aria-hidden="true">&gt;_</span><span class="ahoy-product-status">Preview release</span></div>
-              <h4>AHOY Streamer TUI</h4><p>Explore AHOY from your keyboard with a fast, terminal-based app.</p>
-              <span class="ahoy-product-link">Meet Streamer TUI <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="ahoy-product-card ahoy-product-card--blue" href="/product-guides/player-cli.html">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon" aria-hidden="true">$_</span><span class="ahoy-product-status">For your terminal</span></div>
-              <h4>AHOY Player CLI</h4><p>Scan, organize, and play your local music library from the command line.</p>
-              <span class="ahoy-product-link">Explore Player CLI <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="ahoy-product-card ahoy-product-card--green" href="https://id.ahoy.ooo/signin" target="_blank" rel="noopener noreferrer">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon" aria-hidden="true">ID</span><span class="ahoy-product-status">One AHOY account</span></div>
-              <h4>Ahoy ID</h4><p>One sign-in across AHOY products, with a friends list for sharing music and shows.</p>
-              <span class="ahoy-product-link">Sign in with Ahoy ID <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="ahoy-product-card ahoy-product-card--gold" href="/product-guides/pi.html">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon" aria-hidden="true">TV</span><span class="ahoy-product-status">In development</span></div>
-              <h4>AHOY Pi</h4><p>A little AHOY box for your TV, built to bring Streamer to the big screen.</p>
-              <span class="ahoy-product-link">Meet AHOY Pi <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="ahoy-product-card ahoy-product-card--green" href="https://apps.microsoft.com/detail/9n6qb77pd6rt?hl=en-US&amp;gl=AZ" target="_blank" rel="noopener noreferrer">
-              <div class="ahoy-product-card-top"><span class="ahoy-product-icon"><img src="https://store-images.s-microsoft.com/image/apps.55230.14009246088898516.ca3a47ba-acc9-47c0-b92d-b45f9332b001.7407634f-c14c-43cf-b642-f2b1d0a3f0a8?h=170" alt="" loading="lazy" width="40" height="40"></span><span class="ahoy-product-status">On Xbox</span></div>
-              <h4>AHOY on Xbox</h4><p>Watch AHOY on the big screen. Power Hour and friend recommendations are in development for a future Xbox update.</p>
-              <span class="ahoy-product-link">View in Xbox Store <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-        </section>
+            <section class="ahoy-terminal" aria-labelledby="ahoy-terminal-title">
+              <h3 id="ahoy-terminal-title">Terminal apps</h3>
+              <div class="ahoy-terminal-grid">
+                <a class="ahoy-terminal-link" href="/product-guides/streamer-tui.html">
+                  <span class="ahoy-row-icon" aria-hidden="true">&gt;_</span>
+                  <span><strong>AHOY Streamer TUI</strong><small>Browse AHOY from your keyboard.</small></span>
+                  <span class="ahoy-row-action" aria-hidden="true">→</span>
+                </a>
+                <a class="ahoy-terminal-link" href="/product-guides/player-cli.html">
+                  <span class="ahoy-row-icon" aria-hidden="true">$_</span>
+                  <span><strong>AHOY Player CLI</strong><small>Organize and play your local music.</small></span>
+                  <span class="ahoy-row-action" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+          </section>
         </main>
         <section class="ecosystem-newsletter" id="newsletter" aria-labelledby="newsletter-title">
           <div class="eyebrow">Stay in the loop</div>
