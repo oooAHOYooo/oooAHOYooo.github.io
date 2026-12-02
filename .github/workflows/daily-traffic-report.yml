@@ -1,9 +1,9 @@
-name: Daily Traffic Report
+name: Hourly Traffic Report
 
 on:
   schedule:
-    # Runs daily at 14:00 UTC (9:00 AM EST / 10:00 AM EDT)
-    - cron: '0 14 * * *'
+    # Run after each hour closes to allow events to arrive.
+    - cron: '12 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,12 +21,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run daily traffic report
+      - name: Send hourly traffic report
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          NOTIFICATION_EMAIL: ${{ secrets.NOTIFICATION_EMAIL }}
           RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
           POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
           POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}

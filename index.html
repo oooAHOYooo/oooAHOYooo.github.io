@@ -1670,7 +1670,7 @@
       .seasonal-hero h2 { position:relative; z-index:1; max-width:850px; margin:18px 0 12px; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(3.4rem,8vw,8rem); line-height:.82; letter-spacing:-.012em; text-transform:uppercase; }
       .seasonal-hero p { position:relative; z-index:1; max-width:590px; margin:0; color:rgba(255,255,255,.76); font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.45; }
       @media (max-width:760px) { .seasonal-hero { grid-template-columns:1fr; } .seasonal-hero-art { max-width:560px; } }
-      .launch-app { position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; min-height:clamp(260px,34vw,410px); margin-top:clamp(34px,6vw,72px); padding:clamp(28px,5vw,62px); border:1px solid rgba(91,190,199,.35); border-radius:28px; background:linear-gradient(90deg,rgba(3,12,22,.92) 0%,rgba(3,12,22,.7) 48%,rgba(3,12,22,.18) 100%),url('images/AHOY_OPEN_THE_APP.jpg') center/cover no-repeat; box-shadow:0 28px 90px rgba(0,0,0,.38); text-decoration:none; color:inherit; cursor:pointer; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+      .launch-app { position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; min-height:clamp(260px,34vw,410px); margin-top:clamp(34px,6vw,72px); padding:clamp(28px,5vw,62px); border:1px solid rgba(91,190,199,.35); border-radius:28px; background:#10151f; box-shadow:0 28px 90px rgba(0,0,0,.38); text-decoration:none; color:inherit; cursor:pointer; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
       .launch-app:hover { transform:translateY(-3px); border-color:rgba(91,190,199,.7); box-shadow:0 34px 100px rgba(0,0,0,.45); }
       .launch-app:hover .launch-app-button { transform:translateY(-2px); box-shadow:0 16px 36px rgba(0,0,0,.3); background:#fdfdfd; }
       .launch-app:focus-visible { outline:2px solid #8ee8e4; outline-offset:4px; }
@@ -1679,6 +1679,50 @@
       .launch-app-kicker { margin-bottom:16px; color:#78d0d2; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; }
       .launch-app h2 { max-width:8ch; margin:0; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(4rem,9vw,9rem); line-height:.78; letter-spacing:-.012em; text-transform:uppercase; }
       .launch-app p { max-width:34ch; margin:22px 0 0; color:rgba(255,255,255,.7); font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.5; }
+      .launch-app.launch-app--streamer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+        align-items: center;
+        cursor: auto;
+        border-color: #8f5c49;
+        background: #211920;
+      }
+      .launch-app--streamer .launch-app-kicker { color: #ffc08d; }
+      .launch-app--streamer h2 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .87; }
+      .launch-app--streamer .launch-app-button { margin-top: 22px; background: #ffad67; }
+      .launch-app.launch-app--streamer:hover { transform: none; }
+      .launch-app--streamer .launch-app-button:hover { background: #ffc18a; }
+      .launch-app--streamer .launch-app-button:focus-visible {
+        outline: 2px solid #ffad67;
+        outline-offset: 4px;
+      }
+      .streamer-montage {
+        min-width: 0;
+        padding: clamp(5px, 1vw, 12px);
+        border: 1px solid #d289636b;
+        border-radius: 18px;
+        background: #35262d;
+      }
+      .streamer-montage-screen {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #a06b59;
+        border-radius: 10px;
+        box-shadow: 0 14px 30px #0008;
+      }
+      .streamer-pan-frame { overflow: hidden; border-radius: 10px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .streamer-montage-screen { animation: streamer-preview-pan 3.8s ease-in-out both; }
+      }
+      @keyframes streamer-preview-pan {
+        0%, 12% { transform: scale(1.06) translateY(2.5%); }
+        72% { transform: scale(1.06) translateY(-2.5%); }
+        100% { transform: none; }
+      }
+      @media (max-width: 760px) {
+        .launch-app.launch-app--streamer { grid-template-columns: 1fr; gap: 20px; }
+      }
       .launch-app--xbox {
         isolation: isolate;
         display: grid;
@@ -1815,7 +1859,7 @@
         padding: clamp(16px, 3.5vw, 44px);
         border: 1px solid var(--line);
         border-radius: 18px;
-        background: radial-gradient(ellipse at top left, #493235, transparent 53%), #102527;
+        background: #102527;
       }
       .ahoy-map h2, .ahoy-map h3, .ahoy-map p { margin: 0; }
       .ahoy-map-heading { margin-bottom: clamp(18px, 3vw, 32px); }
@@ -1838,18 +1882,20 @@
       }
       .ahoy-feature {
         --accent: #ffb19c;
+        --card-fill: #35282e;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         min-height: 245px;
         padding: clamp(18px, 3vw, 34px);
         border-radius: 12px;
-        background: linear-gradient(145deg, #453034, #19282c 80%);
-        box-shadow: inset 0 1px 0 #ffffff12;
+        background: var(--card-fill);
+        background: color-mix(in srgb, #19282c 88%, var(--accent));
+        box-shadow: inset 0 2px 0 color-mix(in srgb, var(--accent) 42%, #19282c);
       }
       .ahoy-feature--xbox {
         --accent: #bce5ab;
-        background: linear-gradient(145deg, #253f36, #19282c 80%);
+        --card-fill: #2d3f3b;
       }
       .ahoy-feature:hover, .ahoy-account-row:hover, .ahoy-terminal-link:hover { border-color: #ffb19c; }
       .ahoy-map a:focus-visible { outline: 2px solid #ffb19c; outline-offset: 3px; }
@@ -1903,6 +1949,22 @@
         font: 700 .8rem/1 'IBM Plex Mono', monospace;
       }
       .ahoy-row-action { color: #ffb19c; font-weight: 700; }
+      .ahoy-account-row .ahoy-row-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 1px solid #bd8274;
+        border-radius: 6px;
+        background: #102527;
+        white-space: nowrap;
+      }
+      .ahoy-account-row:hover .ahoy-row-action,
+      .ahoy-account-row:focus-visible .ahoy-row-action {
+        border-color: #ffb19c;
+        background: #35282e;
+      }
       .ahoy-terminal { margin-top: 22px; }
       .ahoy-terminal h3 { margin-bottom: 8px; }
       .ahoy-terminal-link small { display: block; }
@@ -1910,7 +1972,10 @@
         .ahoy-product-grid, .ahoy-terminal-grid { grid-template-columns: 1fr; }
         .ahoy-feature { min-height: 0; }
         .ahoy-account-row { grid-template-columns: auto minmax(0, 1fr); }
-        .ahoy-account-row .ahoy-row-action { grid-column: 2; }
+        .ahoy-account-row .ahoy-row-action { grid-column: 2; justify-self: start; }
+        .launch-app--xbox + .event-promo,
+        .event-promo + .seasonal-hero,
+        .seasonal-hero + .ahoy-map { margin-top: 16px; }
       }
       .ecosystem-newsletter { margin-top:clamp(60px,8vw,100px); padding:clamp(32px,5vw,56px); border:1px solid rgba(255,120,180,.28); border-radius:28px; background:linear-gradient(135deg, rgba(8,26,44,.95) 0%, rgba(20,14,34,.92) 50%, rgba(10,40,50,.9) 100%); box-shadow:0 28px 90px rgba(0,0,0,.35), 0 0 40px rgba(255,120,180,.08); text-align:center; }
       .ecosystem-newsletter .eyebrow { color:#ff78b4; font-size:.76rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin-bottom:12px; }
@@ -1946,7 +2011,19 @@
           </a>
         </nav>
         <main>
-          <a class="launch-app" href="https://app.ahoy.ooo" aria-labelledby="launch-app-title"><div class="launch-app-copy"><div class="launch-app-kicker">Ahoy Streamer · web app</div><h2 id="launch-app-title">Launch Streamer.</h2><p>Find independent music, podcasts, events, and film from New Haven creators.</p></div><div class="launch-app-action"><span class="launch-app-button">Launch web app</span></div></a>
+          <section class="launch-app launch-app--streamer" aria-labelledby="launch-app-title">
+            <div class="launch-app-copy">
+              <div class="launch-app-kicker">Ahoy Streamer · web app</div>
+              <h2 id="launch-app-title">Launch Streamer.</h2>
+              <p>Find independent music, podcasts, events, and film from New Haven creators.</p>
+              <a class="launch-app-button" href="https://app.ahoy.ooo">Launch web app</a>
+            </div>
+            <div class="streamer-montage">
+              <div class="streamer-pan-frame">
+                <img class="streamer-montage-screen" src="images/product-previews/streamer-widget.webp" alt="Streamer Explorer with navigation, latest releases, recent updates, and playback controls" width="820" height="462">
+              </div>
+            </div>
+          </section>
           <a class="launch-app launch-app--xbox" href="https://apps.microsoft.com/detail/9n6qb77pd6rt" aria-labelledby="launch-xbox-title">
             <div class="launch-app-copy">
               <div class="launch-app-kicker">Xbox app</div>
